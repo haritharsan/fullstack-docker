@@ -9,6 +9,8 @@ import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
+import SchoolIcon from "@mui/icons-material/School";
+
 
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -66,56 +68,123 @@ export default function SchemesPage() {
       </Box>
 
       {/* NAV BAR */}
-      <Box sx={{
-        background: "#024A2A",
-        display: "flex",
-        justifyContent: "center",
-        gap: 3,
-        py: 1,
-        flexWrap: "wrap",
-        boxShadow: "0px 3px 8px rgba(0,0,0,0.15)"
-      }}>
-        <Button
-          sx={{ color: "white" }}
-          startIcon={<DescriptionIcon />}
-          onClick={() => navigate("/certificates")}
+     {/* NAV BAR */}
+      <Box
+        sx={{
+          background: "linear-gradient(180deg,#0B5E3C,#06452B)",
+          width: "100%",
+          boxShadow: "0 4px 10px rgba(0,0,0,0.25)"
+        }}
+      >
+        {/* INNER CONTAINER */}
+        <Box
+          sx={{
+            maxWidth: "1300px",
+            mx: "auto",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            py: 1.5
+          }}
         >
-          Certificates / சான்றிதழ்கள்
-        </Button>
 
-        <Button
-          sx={{ color: "white", fontWeight: 700 }}
-          startIcon={<AccountBalanceWalletIcon />}
-        >
-          Schemes / திட்டங்கள்
-        </Button>
+          {/* NAV ITEM */}
+          {[
+            {
+              icon: <DescriptionIcon fontSize="medium" />,
+              en: "Certificates",
+              ta: "சான்றிதழ்கள்",
+              path: "/certificates"
+            },
+            {
+              icon: <AccountBalanceWalletIcon fontSize="medium" />,
+              en: "Schemes",
+              ta: "திட்டங்கள்",
+              path: "/schemes"
+            },
+            {
+              icon: <SchoolIcon fontSize="medium" />,
+              en: "Scholarship",
+              ta: "உதவித்தொகை",
+              path: "/scholarship"
+            },
+            {
+              icon: <ListAltIcon fontSize="medium" />,
+              en: "Track Status",
+              ta: "நிலை கண்காணிப்பு",
+              path: "/user/dashboard"
+            },
+            {
+              icon: <AccountCircleIcon fontSize="medium" />,
+              en: "Profile",
+              ta: "சுயவிவரம்",
+              path: "/user/dashboard?view=profile"
+            }
+          ].map((item, i) => (
+            <Box
+              key={i}
+              onClick={() => navigate(item.path)}
+              sx={{
+                cursor: "pointer",
+                color: "white",
+                minWidth: "120px",
+                textAlign: "center",
+                transition: "0.3s",
+                "&:hover": {
+                  transform: "translateY(-4px)",
+                  color: "#C7FFD8"
+                }
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  mb: 0.4,
+                  transition: "0.3s"
+                }}
+              >
+                {item.icon}
+              </Box>
 
-        <Button
-          sx={{ color: "white" }}
-          startIcon={<ListAltIcon />}
-          onClick={() => navigate("/user/dashboard")}
-        >
-          Track Status / நிலை கண்காணிப்பு
-        </Button>
+              <Typography sx={{ fontSize: "13px", fontWeight: 700 }}>
+                {item.en}
+              </Typography>
 
-        <Button
-          sx={{ color: "white" }}
-          startIcon={<AccountCircleIcon />}
-          onClick={() => navigate("/user/dashboard?view=profile")}
-        >
-          Profile / சுயவிவரம்
-        </Button>
+              <Typography sx={{ fontSize: "11px", opacity: 0.85 }}>
+                {item.ta}
+              </Typography>
+            </Box>
+          ))}
 
-        <Button
-          sx={{ color: "white" }}
-          startIcon={<ExitToAppIcon />}
-          onClick={logout}
-        >
-          Logout / வெளியேறு
-        </Button>
+          {/* LOGOUT */}
+          <Box
+            onClick={logout}
+            sx={{
+              cursor: "pointer",
+              color: "white",
+              minWidth: "120px",
+              textAlign: "center",
+              transition: "0.3s",
+              "&:hover": {
+                transform: "translateY(-4px)",
+                color: "#FFD6D6"
+              }
+            }}
+          >
+            <Box sx={{ display: "flex", justifyContent: "center", mb: 0.4 }}>
+              <ExitToAppIcon />
+            </Box>
+            <Typography sx={{ fontSize: "13px", fontWeight: 700 }}>
+              Logout
+            </Typography>
+            <Typography sx={{ fontSize: "11px", opacity: 0.85 }}>
+              வெளியேறு
+            </Typography>
+          </Box>
 
+        </Box>
       </Box>
-
       {/* BODY */}
       <Box sx={{ p: 4 }}>
 

@@ -26,21 +26,18 @@ export default function AdminDashboard() {
     severity: "success"
   });
 
-  // FETCH APPLICATIONS
+  // ======================= FETCH APPLICATIONS =======================
   useEffect(() => {
     axios.get("http://localhost:8080/applications/admin")
       .then(res => setApplications(res.data));
   }, []);
 
-  // ======================= FILTER LOGIC =======================
+  // ======================= FILTER LOGIC (UNCHANGED + ADDED SCHOLARSHIP) =======================
   const filteredSectionApps = applications.filter(app => {
-    const hasTamil = app.tamilCertificateType && app.tamilCertificateType.trim() !== "";
-
-    const isScheme = hasTamil;
-    const isCertificate = !hasTamil;
-
-    if (section === "Schemes") return isScheme;
-    return isCertificate;
+    if (section === "Certificates") return app.applyType === "certificate";
+    if (section === "Schemes") return app.applyType === "scheme";
+    if (section === "Scholarships") return app.applyType === "scholarship";
+    return false;
   });
 
   // ======================= COUNTS =======================
@@ -54,7 +51,7 @@ export default function AdminDashboard() {
     setOpenDialog(true);
   };
 
-  // APPROVE STATUS
+  // ======================= APPROVE =======================
   const updateStatus = async (app, status) => {
     try {
       await axios.put(
@@ -68,15 +65,15 @@ export default function AdminDashboard() {
       setToast({
         open: true,
         message: `Application ${status}!`,
-        severity: status === "Approved" ? "success" : "error"
+        severity: "success"
       });
 
-    } catch (error) {
+    } catch {
       setToast({ open: true, message: "Update failed", severity: "error" });
     }
   };
 
-  // ======================= REJECT FUNCTION (ADDED) =======================
+  // ======================= REJECT =======================
   const rejectApplication = async (app) => {
     try {
       const reason = "Rejected by Admin";
@@ -95,7 +92,7 @@ export default function AdminDashboard() {
         severity: "error"
       });
 
-    } catch (error) {
+    } catch {
       setToast({
         open: true,
         message: "Reject Failed",
@@ -104,7 +101,7 @@ export default function AdminDashboard() {
     }
   };
 
-  // ======================= EXCEL EXPORT =======================
+  // ======================= EXCEL =======================
   const exportExcel = () => {
     const sheet = XLSX.utils.json_to_sheet(filteredSectionApps);
     const wb = XLSX.utils.book_new();
@@ -112,7 +109,7 @@ export default function AdminDashboard() {
     XLSX.writeFile(wb, `${section}_Applications.xlsx`);
   };
 
-  // ======================= PDF EXPORT =======================
+  // ======================= PDF =======================
   const exportPDF = () => {
     const doc = new jsPDF();
     doc.text(`${section} Applications Report`, 14, 10);
@@ -120,7 +117,7 @@ export default function AdminDashboard() {
       head: [["Type", "Applicant", "Mobile", "Date", "Status"]],
       body: filteredSectionApps.map(app => [
         app.certificateType +
-          (app.tamilCertificateType ? " / " + app.tamilCertificateType : ""),
+        (app.tamilCertificateType ? " / " + app.tamilCertificateType : ""),
         app.fullName,
         app.mobile,
         app.appliedDate,
@@ -141,6 +138,7 @@ export default function AdminDashboard() {
           🏛 Admin Dashboard
         </Typography>
 
+        {/* ======================= SECTION TOGGLE ======================= */}
         <Box sx={{ textAlign: "center", mb: 3 }}>
           <ToggleButtonGroup
             value={section}
@@ -149,9 +147,11 @@ export default function AdminDashboard() {
           >
             <ToggleButton value="Certificates">Certificates</ToggleButton>
             <ToggleButton value="Schemes">Schemes</ToggleButton>
+            <ToggleButton value="Scholarships">Scholarships</ToggleButton>
           </ToggleButtonGroup>
         </Box>
 
+        {/* ======================= SUMMARY ======================= */}
         <Box
           sx={{
             display: "grid",
@@ -175,12 +175,13 @@ export default function AdminDashboard() {
           </Button>
         </Box>
 
+        {/* ======================= TABLE ======================= */}
         <Paper sx={{ p: 2, borderRadius: 3 }}>
           <TableContainer>
             <Table>
               <TableHead>
                 <TableRow sx={{ background: "#ff6f00" }}>
-                  {["Type", "Applicant", "Mobile", "Date", "Status", "Actions"].map((t) => (
+                  {["Type", "Applicant", "Mobile", "Date", "Status", "Actions"].map(t => (
                     <TableCell key={t} sx={{ color: "#fff", fontWeight: 700 }}>
                       {t}
                     </TableCell>
@@ -191,6 +192,7 @@ export default function AdminDashboard() {
               <TableBody>
                 {filteredSectionApps.map(app => (
                   <TableRow key={app.id}>
+
                     <TableCell>
                       {app.certificateType}
                       {app.tamilCertificateType ? " / " + app.tamilCertificateType : ""}
@@ -216,43 +218,29 @@ export default function AdminDashboard() {
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
 
-                        <Button
-                          size="small"
-                          variant="outlined"
-                          onClick={() => handleView(app)}
-                        >
+                        <Button size="small" variant="outlined"
+                          onClick={() => handleView(app)}>
                           VIEW
                         </Button>
 
                         <Button
                           size="small"
                           variant="contained"
-                          sx={{
-                            background:
-                              app.status === "Approved" ? "#ffb74d" : "#ff8f00",
-                          }}
-                          disabled={
-                            app.status === "Approved" || app.status === "Rejected"
-                          }
+                          sx={{ background: "#ff8f00" }}
+                          disabled={app.status !== "Pending"}
                           onClick={() => updateStatus(app, "Approved")}
                         >
-                          {app.status === "Approved" ? "APPROVED ✔" : "APPROVE"}
+                          APPROVE
                         </Button>
 
-                        {/* ====== FIXED REJECT BUTTON ====== */}
                         <Button
                           size="small"
                           variant="contained"
-                          sx={{
-                            background:
-                              app.status === "Rejected" ? "#ffab91" : "#d84315",
-                          }}
-                          disabled={
-                            app.status === "Approved" || app.status === "Rejected"
-                          }
-                          onClick={() => rejectApplication(app)}   
+                          sx={{ background: "#d84315" }}
+                          disabled={app.status !== "Pending"}
+                          onClick={() => rejectApplication(app)}
                         >
-                          {app.status === "Rejected" ? "REJECTED ✖" : "REJECT"}
+                          REJECT
                         </Button>
 
                       </Box>
@@ -261,19 +249,19 @@ export default function AdminDashboard() {
                   </TableRow>
                 ))}
               </TableBody>
-
             </Table>
           </TableContainer>
         </Paper>
 
+        {/* ======================= VIEW DIALOG ======================= */}
         <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
           <DialogTitle sx={{ fontWeight: 700 }}>Application Details</DialogTitle>
           <DialogContent dividers sx={{ width: 350 }}>
             {selectedApp && (
               <>
-                <b>Name:</b> {selectedApp.fullName} <br />
-                <b>Mobile:</b> {selectedApp.mobile} <br />
-                <b>Date:</b> {selectedApp.appliedDate} <br />
+                <b>Name:</b> {selectedApp.fullName}<br />
+                <b>Mobile:</b> {selectedApp.mobile}<br />
+                <b>Date:</b> {selectedApp.appliedDate}<br />
                 <b>Type:</b>{" "}
                 {selectedApp.certificateType}
                 {selectedApp.tamilCertificateType
@@ -297,7 +285,7 @@ export default function AdminDashboard() {
   );
 }
 
-// ================== SUMMARY CARD ==================
+// ======================= SUMMARY CARD =======================
 function Summary({ label, value, bg }) {
   return (
     <Paper

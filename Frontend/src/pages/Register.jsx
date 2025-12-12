@@ -151,7 +151,7 @@ export default function Register() {
   };
 
   return (
-    <Box sx={{ background: "#F3FFF6", minHeight: "100vh", pb: 6 }}>
+    <Box sx={{ background: "#F3FFF6", minHeight: "80vh", pb: 6,margin:-1}}>
 
       {/* HEADER */}
       <Box sx={{ background: "#015C3A", color: "white", py: 2, textAlign: "center" }}>

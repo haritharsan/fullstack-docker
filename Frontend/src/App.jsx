@@ -32,6 +32,20 @@ import ProjectAdminPage from "./pages/ProjectAdminPage.jsx";
 import NewsAdminPage from "./pages/NewsAdminPage.jsx";
 import GalleryUploadPage from "./pages/GalleryUploadPage.jsx";
 import CareerAdminPage from "./pages/CareerAdminPage.jsx";
+import ScholarshipPage from "./pages/User/ScholarshipPage.jsx";
+import AdminScholarshipPage from "./pages/AdminAddScholarship.jsx";
+import EducationLogin from "./pages/EducationLogin.jsx";
+import EducationLoanLanding from "./pages/EducationLoanLanding.jsx";
+import EducationLoanApply from "./pages/EducationLoanApply.jsx";
+import EducationLoanStatus from "./pages/EducationLoanStatus.jsx";
+import AdminEducationLoans from "./pages/AdminEducationLoans.jsx";
+import BusLogin from "./pages/BusLogin.jsx";
+import BusHome from "./pages/BusHome.jsx";
+import BusList from "./pages/BusList.jsx";
+import SeatLayout from "./pages/SeatLayout.jsx";
+import Payment from "./pages/Payment.jsx";
+import PaymentSuccess from "./pages/PaymentSuccess.jsx";
+
 
 function App() {
   return (
@@ -60,12 +74,13 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/admin/dashboard/data" element={<AdminAddData/>}/>
-          <Route path="admin/dashboard/tenders" element={<TenderAdminPage/>}/>
-          <Route path="admin/dashboard/project" element={<ProjectAdminPage/>}/>
-          <Route path="admin/dashboard/news" element={<NewsAdminPage/>}/>
-          <Route path="admin/dashboard/gallery" element={<GalleryUploadPage/>}/>
-          <Route path="admin/dashboard/career" element={<CareerAdminPage/>}/>
+          <Route path="/admin/dashboard/data" element={<AdminAddData />} />
+          <Route path="admin/dashboard/tenders" element={<TenderAdminPage />} />
+          <Route path="admin/dashboard/project" element={<ProjectAdminPage />} />
+          <Route path="admin/dashboard/news" element={<NewsAdminPage />} />
+          <Route path="admin/dashboard/gallery" element={<GalleryUploadPage />} />
+          <Route path="admin/dashboard/career" element={<CareerAdminPage />} />
+          <Route path="admin/dashboard/scholarship" element={<AdminScholarshipPage />} />
 
           {/* User Protected Routes */}
           <Route
@@ -108,6 +123,48 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/scholarship" element={
+            <ProtectedRoute role="user">
+              <ScholarshipPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/apply/:type/:certId" element={<ApplyPage />} />
+
+          <Route
+            path="/apply/:type/:certId"
+            element={
+              <ProtectedRoute role="user">
+                <ApplyPage />
+              </ProtectedRoute>
+            }
+          />
+
+
+          <Route path="/EducationLanding" element={<EducationLoanLanding />} />
+
+          <Route path="/EducationLogin" element={<EducationLogin />} />
+            
+            <Route path="/education-loan/apply" element={<EducationLoanApply />} />
+
+   <Route
+  path="/education-loan/status"
+  element={<EducationLoanStatus />}
+/>
+<Route path="/education-loans" element={<AdminEducationLoans/>}/>
+
+
+<Route path="/BusLogin" element={<BusLogin/>}/>
+<Route path="/BusHome" element={<BusHome />} />
+<Route path="/bus-list" element={<BusList />} />
+<Route path="/seat-layout" element={<SeatLayout />} />
+<Route path="/payment" element={<Payment />} />
+<Route path="/payment-success" element={<PaymentSuccess />} />
+
+
+
+
+
+
           <Route path="/mainAbout" element={<AboutPages />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/newsletter" element={<NewsletterPage />} />

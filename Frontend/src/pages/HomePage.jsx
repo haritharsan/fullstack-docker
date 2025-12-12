@@ -243,27 +243,29 @@ export default function HomePage() {
                             icon: "👥",
                         },
                         {
-                            title: "AI Initiatives",
-                            desc: "TNeGA is committed in leading the adoption of Artificial Intelligence to provide innovative solutions.",
+                            title: "Education Loan",
+                           desc: "This education loan scheme provides financial assistance to students for pursuing higher education in India and abroad, covering tuition fees, living expenses, and academic costs.",
                             btns: [
-                                { label: "TNeGA AI initiatives", url: "https://www.youtube.com/watch?v=winoJzPMf2M" },
-                                { label: "iTNT HUB", url: "https://itnthub.tn.gov.in/" },
-                                { label: "G.O Files", url: "http://localhost:5173/gallery" }
+                                { label: "Click Here", url: "/EducationLogin" },
+                                { label: "Sign up", url: "/register"},
+                        
                             ],
-                            icon: "🤖",
+                            icon: "🎓",
                         },
                         {
-                            title: "Services to Govt Dept",
-                            desc: "TNeGA is also providing software applications to the departments in SAS mode",
-                            btns: [{ label: "Explore", url: "http://localhost:5173/services" }],
-                            icon: "⚙️",
+                            title: "Bus Booking",
+                            desc: "The system supports online bus search, seat selection, passenger details capture, secure payments, e-ticket generation, and booking history management.",
+                            btns: [{ label: "Login", url: "/BusLogin" },
+                                {label:"Register",url:"/register"}
+                            ],
+                            icon: "🚌",
                         },
                         {
                             title: "List of e-Sevai Services",
                             desc: "List of Services offered through e-Sevai Centres",
                             btns: [
-                                { label: "Services", url: "http://localhost:5173/services" },
-                                { label: "Centre Locator", url: "http://localhost:5173/csc" }
+                                { label: "Services", url: "/services" },
+                                { label: "Centre Locator", url: "/csc" }
                             ],
                             icon: "📄",
                         },

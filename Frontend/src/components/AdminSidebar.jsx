@@ -1,6 +1,7 @@
 import {
   Drawer, Toolbar, List, ListItem, ListItemButton,
-  ListItemIcon, ListItemText, Divider, Typography, Box
+  ListItemIcon, ListItemText, Divider, Typography, Box,
+  patch
 } from "@mui/material";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
@@ -11,6 +12,7 @@ import NewspaperIcon from "@mui/icons-material/Newspaper";
 import FolderIcon from "@mui/icons-material/Folder";
 import DataObjectIcon from "@mui/icons-material/DataObject";
 import LogoutIcon from "@mui/icons-material/Logout";
+import SchoolIcon from "@mui/icons-material/School";
 
 import { useNavigate } from "react-router-dom";
 
@@ -21,6 +23,11 @@ export default function AdminSidebar() {
 
   const menu = [
     { label: "Dashboard", icon: <DashboardIcon />, path: "/admin/dashboard" },
+      {
+      label: "Education Loan",
+      path: "/education-loans",
+      icon: <SchoolIcon />
+    },
     { divider: true },
 
     { label: "Add Career", icon: <WorkIcon />, path: "/admin/dashboard/career" },
@@ -32,6 +39,13 @@ export default function AdminSidebar() {
 
     { label: "Manage Tenders", icon: <DescriptionIcon />, path: "/admin/dashboard/tenders" },
     { label: "Add Certificate & Schemes", icon: <DataObjectIcon />, path: "/admin/dashboard/data" },
+    {
+      label: "Add Scholarship",
+      path: "/admin/dashboard/scholarship",
+      icon: <SchoolIcon />
+    },
+   
+
   ];
 
   return (

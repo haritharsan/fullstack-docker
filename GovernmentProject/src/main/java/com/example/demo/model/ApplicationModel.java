@@ -1,5 +1,6 @@
 package com.example.demo.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,8 +28,16 @@ public class ApplicationModel {
     private String taluk;
     private String mobile;
     private String email;
+    @Column(name = "apply_type")
+    private String applyType;
 
-    private String aadhaar;        // ⭐ NEW – Aadhaar filename
+    public String getApplyType() {
+		return applyType;
+	}
+	public void setApplyType(String applyType) {
+		this.applyType = applyType;
+	}
+	private String aadhaar;        // ⭐ NEW – Aadhaar filename
     private String status;         // Pending | Approved | Rejected
     private String appliedDate;
     private String certificateUrl; // PDF link when approved

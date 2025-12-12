@@ -14,7 +14,7 @@ const bi = (en, ta) => `${en} / ${ta}`;
 
 export default function ApplyPage() {
 
-  const { certId } = useParams();
+  const { certId, type } = useParams();
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user"));
 
@@ -27,33 +27,53 @@ export default function ApplyPage() {
     bi("Review & Submit", "சரிபார்த்து சமர்ப்பிக்கவும்")
   ];
 
-  // ❗ Correct placement (removed duplicate)
   const [certData, setCertData] = useState(null);
 
   useEffect(() => {
     async function loadData() {
       try {
-        const certRes = await axios.get("http://localhost:8080/api/certificate-types");
 
+        // ✅ CERTIFICATE
+        const certRes = await axios.get("http://localhost:8080/api/certificate-types");
         let found = certRes.data.find(
           c =>
-            c.code?.toLowerCase() === certId.toLowerCase() ||
-            c.title?.replace(/\s+/g, "-").toLowerCase() === certId.toLowerCase()
+            c.code?.toLowerCase() === certId?.toLowerCase() ||
+            c.title?.replace(/\s+/g, "-").toLowerCase() === certId?.toLowerCase()
         );
+        if (found) {
+          setCertData(found);
+          return;
+        }
 
-        if (found) return setCertData(found);
-
+        // ✅ SCHEME
         const schemeRes = await axios.get("http://localhost:8080/api/schemes");
         found = schemeRes.data.find(
           s =>
-            s.schemeName?.split("/")[0]?.trim()?.replace(/\s+/g, "-")?.toLowerCase() === certId.toLowerCase()
+            s.schemeName?.split("/")[0]
+              ?.trim()
+              ?.replace(/\s+/g, "-")
+              ?.toLowerCase() === certId?.toLowerCase()
         );
-
         if (found) {
           setCertData({
             title: found.schemeName.split("/")[0].trim(),
             tamilTitle: found.schemeName.split("/")[1]?.trim() || ""
           });
+          return;
+        }
+
+        // ✅ SCHOLARSHIP ✅✅ (FIXED HERE)
+        if (type === "scholarship") {
+          const schRes = await axios.get("http://localhost:8080/api/scholarships");
+          const s = schRes.data.find(sc => String(sc.id) === String(certId));
+
+          if (s) {
+            setCertData({
+              title: s.name,
+              tamilTitle: "உதவித்தொகை"
+            });
+            return;
+          }
         }
 
       } catch (err) {
@@ -62,7 +82,7 @@ export default function ApplyPage() {
     }
 
     loadData();
-  }, [certId]);
+  }, [certId, type]);
 
   const displayName = certData
     ? `${certData.title} / ${certData.tamilTitle || ""}`
@@ -87,6 +107,7 @@ export default function ApplyPage() {
 
   const [form, setForm] = useState({
     loginId: user?.loginId,
+    applyType: type,
     certificateType: "",
     tamilCertificateType: "",
     fullName: user?.name || "",
@@ -112,6 +133,7 @@ export default function ApplyPage() {
       }));
     }
   }, [certData]);
+
 
   // OCR
   const runAadhaarOCR = async (file) => {

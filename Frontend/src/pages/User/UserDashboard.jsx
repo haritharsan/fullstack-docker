@@ -21,6 +21,8 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import DescriptionIcon from "@mui/icons-material/Description";
 import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import EditIcon from "@mui/icons-material/Edit";
+import SchoolIcon from "@mui/icons-material/School";
+
 
 export default function UserDashboard() {
 
@@ -139,34 +141,110 @@ export default function UserDashboard() {
       </Box>
 
       {/* NAVIGATION */}
-      <Box sx={{
-        background: "#024A2A",
-        display: "flex",
-        justifyContent: "center",
-        gap: 2,
-        py: 1
-      }}>
-        <Button sx={{ color: "white" }} startIcon={<DescriptionIcon />} onClick={() => navigate("/certificates")}>
-          Certificates / சான்றிதழ்கள்
-        </Button>
-
-        <Button sx={{ color: "white" }} startIcon={<AccountBalanceWalletIcon />} onClick={() => navigate("/schemes")}>
-          Schemes / திட்டங்கள்
-        </Button>
-
-        <Button sx={{ color: "white" }} startIcon={<ListAltIcon />} onClick={() => setView("track")}>
-          Track Status / நிலை கண்காணிப்பு
-        </Button>
-
-        <Button sx={{ color: "white" }} startIcon={<AccountCircleIcon />} onClick={() => setView("profile")}>
-          Profile / சுயவிவரம்
-        </Button>
-
-        <Button sx={{ color: "white" }} startIcon={<ExitToAppIcon />} onClick={logout}>
-          Logout / வெளியேறு
-        </Button>
-
+ <Box
+  sx={{
+    background: "linear-gradient(180deg,#0B5E3C,#06452B)",
+    width: "100%",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.25)"
+  }}
+>
+  <Box
+    sx={{
+      maxWidth: "1300px",
+      mx: "auto",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      py: 1.5
+    }}
+  >
+    {[
+      {
+        icon: <DescriptionIcon />,
+        en: "Certificates",
+        ta: "சான்றிதழ்கள்",
+        onClick: () => navigate("/certificates")
+      },
+      {
+        icon: <AccountBalanceWalletIcon />,
+        en: "Schemes",
+        ta: "திட்டங்கள்",
+        onClick: () => navigate("/schemes")
+      },
+      {
+        icon: <SchoolIcon />,
+        en: "Scholarship",
+        ta: "உதவித்தொகை",
+        onClick: () => navigate("/scholarship")
+      },
+      {
+        icon: <ListAltIcon />,
+        en: "Track Status",
+        ta: "நிலை கண்காணிப்பு",
+        onClick: () => setView("track")   // ✅ FIX
+      },
+      {
+        icon: <AccountCircleIcon />,
+        en: "Profile",
+        ta: "சுயவிவரம்",
+        onClick: () => setView("profile") // ✅ FIX
+      }
+    ].map((item, i) => (
+      <Box
+        key={i}
+        onClick={item.onClick}
+        sx={{
+          cursor: "pointer",
+          color: "white",
+          minWidth: "120px",
+          textAlign: "center",
+          transition: "0.3s",
+          "&:hover": {
+            transform: "translateY(-4px)",
+            color: "#C7FFD8"
+          }
+        }}
+      >
+        <Box sx={{ display: "flex", justifyContent: "center", mb: 0.4 }}>
+          {item.icon}
+        </Box>
+        <Typography sx={{ fontSize: "13px", fontWeight: 700 }}>
+          {item.en}
+        </Typography>
+        <Typography sx={{ fontSize: "11px", opacity: 0.85 }}>
+          {item.ta}
+        </Typography>
       </Box>
+    ))}
+
+    {/* LOGOUT */}
+    <Box
+      onClick={logout}
+      sx={{
+        cursor: "pointer",
+        color: "white",
+        minWidth: "120px",
+        textAlign: "center",
+        transition: "0.3s",
+        "&:hover": {
+          transform: "translateY(-4px)",
+          color: "#FFD6D6"
+        }
+      }}
+    >
+      <Box sx={{ display: "flex", justifyContent: "center", mb: 0.4 }}>
+        <ExitToAppIcon />
+      </Box>
+      <Typography sx={{ fontSize: "13px", fontWeight: 700 }}>
+        Logout
+      </Typography>
+      <Typography sx={{ fontSize: "11px", opacity: 0.85 }}>
+        வெளியேறு
+      </Typography>
+    </Box>
+  </Box>
+</Box>
+
 
       {/* BODY */}
       <Box sx={{ p: 3, position: "relative", zIndex: 1 }}>

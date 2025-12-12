@@ -18,7 +18,14 @@ public class ApplicationDto {
 	    private String mobile;
 	    private String email;
 
-	    private String aadhaar;        // ⭐ NEW – Aadhaar filename
+	    private String applyType;
+	    public String getApplyType() {
+			return applyType;
+		}
+		public void setApplyType(String applyType) {
+			this.applyType = applyType;
+		}
+		private String aadhaar;        // ⭐ NEW – Aadhaar filename
 	    private String status;         // Pending | Approved | Rejected
 	    private String appliedDate;
 	    private String certificateUrl; // PDF link when approved
